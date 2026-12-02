@@ -2848,6 +2848,20 @@ html.ip-cart-open .ip-shipping-promo {
   align-items: flex-end !important;
 }
 
+@media (max-width: 767.98px) {
+  .storefront
+    #shopify-section-template--28733761683655__featured_collection_bdaamt
+    .section__header {
+    align-items: flex-start !important;
+  }
+
+  .storefront
+    #shopify-section-template--28733761683655__featured_collection_bdaamt
+    .section__header--buttons {
+    align-self: flex-start;
+  }
+}
+
 .storefront
   #shopify-section-template--28733761683655__featured_collection_bdaamt
   .rich-text__heading.h2 {
