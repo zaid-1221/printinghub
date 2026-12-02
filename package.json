@@ -1,12 +1,16 @@
 {
-  "name": "instaprint",
+  "name": "printinghub",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync-catalog-images": "python3 scripts/sync-catalog-images.py",
+    "localize-remote-images": "python3 scripts/localize-remote-images.py",
+    "sync-theme-assets": "python3 scripts/sync-theme-assets.py",
+    "optimize-catalog-images": "python3 scripts/optimize-catalog-images.py"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

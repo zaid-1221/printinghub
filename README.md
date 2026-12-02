@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Printing Hub (Next.js)
 
-## Getting Started
+Marketing and storefront UI for Printing Hub, built from [Google Stitch](https://stitch.withgoogle.com) designs.
 
-First, run the development server:
+## Quick start
 
 ```bash
+cd /home/zaid/WebProjects/printinghub
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stitch workflow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See [docs/STITCH.md](docs/STITCH.md) for project ID, screen map, and how to refresh HTML from Stitch MCP.
 
-## Learn More
+After updating `reference/*.html`:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run stitch:extract
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Next.js 16 (App Router)
+- Tailwind CSS 4 (design tokens from Stitch home screen)
+- Plus Jakarta Sans + Inter
 
-## Deploy on Vercel
+## Production build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm install
+npm run build
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Requires **Node.js 20.9+**. Copy `example.env` to `.env.local` for local overrides.
+
+| Variable | Required | Purpose |
+|----------|----------|---------|
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical URL (`https://printinghub.pk`) for SEO, sitemap, Open Graph |
+| `SHOPIFY_MIRROR_HOST` | Optional | Source host when importing missing product HTML at runtime |
+
+## Deploy (Vercel or similar)
+
+1. Push the repo to GitHub (or connect the folder in Vercel).
+2. Set **Framework Preset** to Next.js; build command `npm run build`, output defaults are fine.
+3. Add environment variable `NEXT_PUBLIC_SITE_URL` to your production domain (no trailing slash).
+4. Deploy. All mirrored collection and product pages are pre-rendered at build time; unknown product handles can still be fetched on first visit if `SHOPIFY_MIRROR_HOST` is reachable.
+
+## Self-hosted (Docker / VPS)
+
+Run `npm run build` then `npm start` (port 3000). Put nginx or Caddy in front for TLS. Ensure `reference/shopify/` HTML mirrors are included in the deployment artifact — they are read at build and runtime.

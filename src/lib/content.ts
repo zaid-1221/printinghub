@@ -1,6 +1,8 @@
 import fs from "fs";
 import path from "path";
 
+import { rewriteLocalCatalogImages } from "@/lib/local-catalog-images";
+
 export type StitchPageSlug =
   | "home"
   | "business-corporate"
@@ -16,7 +18,7 @@ const REFERENCE_DIR = path.join(process.cwd(), "reference");
 
 export function readStitchPageContent(slug: StitchPageSlug): string {
   const filePath = path.join(CONTENT_DIR, `${slug}.html`);
-  return fs.readFileSync(filePath, "utf8");
+  return rewriteLocalCatalogImages(fs.readFileSync(filePath, "utf8"));
 }
 
 export function readStitchPartial(

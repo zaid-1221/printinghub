@@ -1,3 +1,4 @@
+import { StorefrontProductExtras } from "@/components/StorefrontProductExtras";
 import { StitchHtml } from "@/components/StitchHtml";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import {
@@ -8,14 +9,27 @@ import {
 type StitchPageProps = {
   slug: StitchPageSlug;
   mainClassName?: string;
+  whatsappProductName?: string;
+  productMoqSlug?: string;
 };
 
-export function StitchPage({ slug, mainClassName = "" }: StitchPageProps) {
+export function StitchPage({
+  slug,
+  mainClassName = "",
+  whatsappProductName,
+  productMoqSlug,
+}: StitchPageProps) {
   const html = readStitchPageContent(slug);
 
   return (
-    <SiteLayout>
-      <StitchHtml html={html} as="main" className={mainClassName} />
+    <SiteLayout whatsappProductName={whatsappProductName}>
+      <StitchHtml html={html} className={mainClassName} />
+      {whatsappProductName && productMoqSlug ? (
+        <StorefrontProductExtras
+          productName={whatsappProductName}
+          slug={productMoqSlug}
+        />
+      ) : null}
     </SiteLayout>
   );
 }

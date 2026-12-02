@@ -1,19 +1,18 @@
-import { StitchHtml } from "@/components/StitchHtml";
-import { readStitchPartial } from "@/lib/content";
+import { StorefrontShell } from "@/components/StorefrontShell";
 
 type SiteLayoutProps = {
   children: React.ReactNode;
+  whatsappProductName?: string;
 };
 
-export function SiteLayout({ children }: SiteLayoutProps) {
-  const headerHtml = readStitchPartial("header");
-  const footerHtml = readStitchPartial("footer");
-
+/** Same theme mirror header/footer as the home dashboard on every inner page. */
+export function SiteLayout({
+  children,
+  whatsappProductName,
+}: SiteLayoutProps) {
   return (
-    <div className="min-h-screen bg-background text-on-surface">
-      <StitchHtml html={headerHtml} />
-      <div className="pt-[9.5rem]">{children}</div>
-      <StitchHtml html={footerHtml} />
-    </div>
+    <StorefrontShell whatsappProductName={whatsappProductName}>
+      {children}
+    </StorefrontShell>
   );
 }

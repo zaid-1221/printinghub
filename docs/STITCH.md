@@ -1,4 +1,4 @@
-# Stitch ↔ InstaPrint workflow
+# Stitch ↔ Printing Hub workflow
 
 This site is generated from Google **Stitch** project **Custom Printing E-Commerce Platform**.
 
@@ -32,7 +32,7 @@ Stitch is connected via MCP (`user-stitch` / `stitch` in `~/.cursor/mcp.json`). 
 
 | Stitch screen | `src/content` slug | Route |
 |---------------|-------------------|--------|
-| InstaPrint - Home | `home` | `/` |
+| Printing Hub - Home | `home` | `/` |
 | Business Corporate Collection | `business-corporate` | `/collections/business-corporate` |
 | Luxury Business Cards Detail | `luxury-business-cards` | `/products/luxury-business-cards` |
 | Shopping Cart & Shipping Calculator | `cart` | `/cart` |
@@ -52,7 +52,7 @@ Stitch is connected via MCP (`user-stitch` / `stitch` in `~/.cursor/mcp.json`). 
 ## Local dev
 
 ```bash
-cd /home/zaid/WebProjects/instaprint
+cd /home/zaid/WebProjects/printinghub
 npm install
 npm run dev
 ```
