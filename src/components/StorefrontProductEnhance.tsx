@@ -471,6 +471,30 @@ function enhanceProductGallery(main: HTMLElement) {
     if (index > 0) slide.remove();
   });
 
+  const swiperViewer = gallery.querySelector(
+    ".product__media-gallery-viewer.swiper",
+  );
+  if (swiperViewer instanceof HTMLElement) {
+    swiperViewer.style.height = "";
+    swiperViewer.style.removeProperty("transform");
+  }
+
+  const swiperWrapper = gallery.querySelector(
+    ".product__media-list.swiper-wrapper",
+  );
+  if (swiperWrapper instanceof HTMLElement) {
+    swiperWrapper.style.height = "";
+    swiperWrapper.style.removeProperty("transform");
+  }
+
+  gallery.querySelectorAll(".product__media-item.swiper-slide").forEach((slide) => {
+    if (slide instanceof HTMLElement) {
+      slide.style.width = "";
+      slide.style.marginRight = "";
+      slide.style.height = "";
+    }
+  });
+
   const primary = gallery.querySelector(".product__media-item");
   if (primary && !primary.querySelector(".product__media-item-container")) {
     const img = primary.querySelector("img");

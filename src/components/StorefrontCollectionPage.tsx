@@ -1,5 +1,6 @@
 import { StorefrontBusinessCorporateGridFix } from "@/components/StorefrontBusinessCorporateGridFix";
 import { StorefrontCollectionPaginationFix } from "@/components/StorefrontCollectionPaginationFix";
+import { StorefrontProductCategoryCarouselEnhance } from "@/components/StorefrontProductCategoryCarouselEnhance";
 import { StorefrontShell } from "@/components/StorefrontShell";
 import { StitchHtml } from "@/components/StitchHtml";
 import {
@@ -25,6 +26,7 @@ export function StorefrontCollectionPage({ slug }: StorefrontCollectionPageProps
       foxThemeTemplate="collection"
     >
       <StitchHtml html={main} />
+      <StorefrontProductCategoryCarouselEnhance />
       {slug === "business-corporate" ? (
         <StorefrontBusinessCorporateGridFix />
       ) : slug === "all" ? (

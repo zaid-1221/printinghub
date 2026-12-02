@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 const CATEGORY_SLIDER =
-  ".storefront.product-template section.section-collection-list-slider:not(.ip-corporate-catalog-section)";
+  ".storefront section.section-collection-list-slider:not(.ip-corporate-catalog-section)";
 
 type CollectionListEl = HTMLElement & {
   init?: () => void;
@@ -102,6 +102,60 @@ function waitForCarousel(maxMs: number): Promise<boolean> {
   });
 }
 
+function initCategoryCarouselMobileScrollHints(
+  sections: Element[],
+): () => void {
+  const mql = window.matchMedia("(max-width: 767.98px)");
+  const scrollers = new Map<HTMLElement, () => void>();
+
+  const unbindAll = () => {
+    for (const [el, onScroll] of scrollers) {
+      el.removeEventListener("scroll", onScroll);
+      el.classList.remove("swipe--begin", "swipe--end");
+    }
+    scrollers.clear();
+  };
+
+  const bindScroller = (el: HTMLElement) => {
+    if (scrollers.has(el)) return;
+
+    const onScroll = () => {
+      const { scrollLeft, clientWidth, scrollWidth } = el;
+      const scrollable = scrollWidth > clientWidth + 2;
+      const atStart = !scrollable || scrollLeft <= 1;
+      const atEnd =
+        !scrollable || Math.ceil(scrollLeft + clientWidth) >= scrollWidth - 1;
+      el.classList.toggle("swipe--begin", atStart);
+      el.classList.toggle("swipe--end", atEnd);
+    };
+
+    onScroll();
+    el.addEventListener("scroll", onScroll, { passive: true });
+    scrollers.set(el, onScroll);
+  };
+
+  const bind = () => {
+    unbindAll();
+    if (!mql.matches) return;
+
+    for (const section of sections) {
+      const list = section.querySelector<HTMLElement>(
+        "collection-list.swipe-mobile",
+      );
+      if (list) bindScroller(list);
+    }
+  };
+
+  const onMqChange = () => bind();
+  bind();
+  mql.addEventListener("change", onMqChange);
+
+  return () => {
+    mql.removeEventListener("change", onMqChange);
+    unbindAll();
+  };
+}
+
 /**
  * Category icon row above the footer is injected via React HTML; theme
  * collection-list.js only upgrades on full reload unless we remount / re-init.
@@ -109,12 +163,16 @@ function waitForCarousel(maxMs: number): Promise<boolean> {
 export function StorefrontProductCategoryCarouselEnhance() {
   useEffect(() => {
     let cancelled = false;
+    let cleanupScrollHints: (() => void) | undefined;
 
     const ensureCarousels = async () => {
       const sections = [
         ...document.querySelectorAll(CATEGORY_SLIDER),
       ] as Element[];
       if (!sections.length) return;
+
+      cleanupScrollHints?.();
+      cleanupScrollHints = initCategoryCarouselMobileScrollHints(sections);
 
       if (!customElements.get("collection-list")) {
         const src = findCollectionListScript();
@@ -136,7 +194,10 @@ export function StorefrontProductCategoryCarouselEnhance() {
         if (cancelled) return;
         reviveCollectionListInits(sections);
         requestAnimationFrame(() => {
-          if (!cancelled) updateSwiperLayouts(sections);
+          if (cancelled) return;
+          updateSwiperLayouts(sections);
+          cleanupScrollHints?.();
+          cleanupScrollHints = initCategoryCarouselMobileScrollHints(sections);
         });
       }
     };
@@ -145,6 +206,7 @@ export function StorefrontProductCategoryCarouselEnhance() {
 
     return () => {
       cancelled = true;
+      cleanupScrollHints?.();
     };
   }, []);
 

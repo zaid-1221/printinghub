@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cache } from "react";
+import { Suspense, cache } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { StorefrontProductPage } from "@/components/StorefrontProductPage";
@@ -61,7 +61,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductMirrorPage({ params }: ProductPageProps) {
+async function ProductMirrorContent({ params }: ProductPageProps) {
   const { handle } = await params;
 
   if (isThemeProductSlug(handle)) {
@@ -73,4 +73,12 @@ export default async function ProductMirrorPage({ params }: ProductPageProps) {
     notFound();
   }
   return <StorefrontProductPage slug={handle} />;
+}
+
+export default function ProductMirrorPage({ params }: ProductPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <ProductMirrorContent params={params} />
+    </Suspense>
+  );
 }

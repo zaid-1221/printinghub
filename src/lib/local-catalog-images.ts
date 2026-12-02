@@ -71,6 +71,25 @@ export function resolveShopifyImageUrl(url: string): string {
   return resolveShopifyImageFilename(filename) ?? "";
 }
 
+function markCatalogImgLoaded(imgTag: string): string {
+  if (/\bclass="[^"]*\bloaded\b/i.test(imgTag)) {
+    return imgTag;
+  }
+  if (/\bclass="([^"]*)"/i.test(imgTag)) {
+    return imgTag.replace(/\bclass="([^"]*)"/i, 'class="$1 loaded"');
+  }
+  return imgTag.replace(/^<img\b/i, '<img class="loaded"');
+}
+
+/** Theme `image-lazy` removes `.loading` from wrappers; native `/catalog/` imgs need the same. */
+export function repairCatalogImageLoadingState(html: string): string {
+  return html.replace(
+    /(\bclass="[^"]*(?:media-wrapper|product-card__image)[^"]*)\bloading\b([^"]*"[^>]*>)\s*(<img\b[^>]*\bsrc="\/catalog\/[^"]+"[^>]*>)/gi,
+  (_full, classOpen: string, classClose: string, imgTag: string) =>
+      `${classOpen}loaded${classClose}${markCatalogImgLoaded(imgTag)}`,
+  );
+}
+
 /** Replace legacy Shopify CDN product/collection image URLs with `/public/catalog` assets only. */
 export function rewriteLocalCatalogImages(html: string): string {
   const map = loadCatalogImageMap();
@@ -123,5 +142,5 @@ export function rewriteLocalCatalogImages(html: string): string {
       .replace(/\s+sizes="[^"]*"/gi, ""),
   );
 
-  return out;
+  return repairCatalogImageLoadingState(out);
 }

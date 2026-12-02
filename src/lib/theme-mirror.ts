@@ -543,6 +543,27 @@ const FAQ_NAV_DRAWER = `<li class="menu-drawer__item"><a class="menu-drawer__ite
 <span class="relative"><span class="">FAQ</span></span>
 </a></li>`;
 
+/** Mobile drawer: inline accordion (drop theme slide-submenu custom element). */
+export function enableMobileMenuInlineAccordion(html: string): string {
+  return html
+    .replace(
+      /<details is="menu-drawer-details" level="top">/g,
+      '<details class="ip-menu-drawer-acc" level="top">',
+    )
+    .replace(
+      /<div class="menu-drawer__submenu absolute z-1 flex flex-col w-full h-full"/g,
+      '<div class="menu-drawer__submenu ip-menu-drawer-acc__panel"',
+    );
+}
+
+/** Mobile drawer social row only (footer icons unchanged). */
+export function removePinterestFromMenuDrawer(html: string): string {
+  return html.replace(
+    /<li class="social__item inline-flex">\s*<a class="social__link inline-flex" href="[^"]*pinterest[^"]*">[\s\S]*?<\/li>\s*/gi,
+    "",
+  );
+}
+
 /** Primary nav + mobile drawer FAQ links (footer uses SiteFooter). */
 export function injectFaqNavLinks(html: string): string {
   return html
@@ -557,15 +578,18 @@ export function injectFaqNavLinks(html: string): string {
 }
 
 export function rewriteThemeHeader(html: string): string {
-  const branded = injectFaqNavLinks(
-    removeFindAStoreFromHeader(
-      removeAccountFromHeader(
-        removeAboutUsFromHeaderNav(
-          removeCatalogueFromHeaderNav(applyPrintingHubBranding(html)),
+  const branded = enableMobileMenuInlineAccordion(
+    removePinterestFromMenuDrawer(
+    injectFaqNavLinks(
+      removeFindAStoreFromHeader(
+        removeAccountFromHeader(
+          removeAboutUsFromHeaderNav(
+            removeCatalogueFromHeaderNav(applyPrintingHubBranding(html)),
+          ),
         ),
       ),
     ),
-  )
+  ))
   .replace(/<script\b[^>]*\bsrc="[^"]*\/header\.js[^"]*"[^>]*>\s*<\/script>/gi, "")
     .replace(/<script\b[^>]*\bsrc="[^"]*\/search\.js[^"]*"[^>]*>\s*<\/script>/gi, "")
     .replace(/\sdata-link="[^"]*"/g, "")
@@ -583,7 +607,11 @@ export function rewriteThemeHeader(html: string): string {
       /<div class="fixed-overlay fixed-overlay--header-section[^"]*"><\/div>\s*/gi,
       "",
     )
-    .replace(/data-collapse-on-scroll="true"/g, 'data-collapse-on-scroll="false"');
+    .replace(/data-collapse-on-scroll="true"/g, 'data-collapse-on-scroll="false"')
+    .replace(
+      /<menu-drawer class="menu-drawer /,
+      '<menu-drawer class="menu-drawer menu-drawer--accordion ',
+    );
 
   const reordered = reorderThemeHeaderNav(branded);
   return rewriteThemeLinks(reordered);

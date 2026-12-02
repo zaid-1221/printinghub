@@ -5,6 +5,7 @@ import {
 } from "@/app/(live)/storefront-body";
 import { StorefrontHomeEnhancements } from "@/components/StorefrontHomeEnhancements";
 import { StorefrontMenuDrawer } from "@/components/StorefrontMenuDrawer";
+import { StorefrontMenuDrawerAccordion } from "@/components/StorefrontMenuDrawerAccordion";
 import { StorefrontNavDropdowns } from "@/components/StorefrontNavDropdowns";
 import { StorefrontPriorityScripts } from "@/components/StorefrontPriorityScripts";
 import { StorefrontShippingPromo } from "@/components/StorefrontShippingPromo";
@@ -88,6 +89,10 @@ export function StorefrontShell({
 
   return (
     <>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      />
       <StorefrontBodyClass className={bodyClass} />
       <Script id="foxtheme-settings" strategy="beforeInteractive">
         {`
@@ -133,6 +138,7 @@ export function StorefrontShell({
         <StorefrontHeaderOffset />
         {useStitchHeader ? <StorefrontStitchMobileMenu /> : null}
         <StorefrontMenuDrawer />
+        {!useStitchHeader ? <StorefrontMenuDrawerAccordion /> : null}
         <CartDrawer />
         <StorefrontNavDropdowns />
         {homeEnhancements ? <StorefrontHomeEnhancements /> : null}

@@ -26,6 +26,9 @@ const PACKAGING_SECTION =
 const WEDDING_COLLECTION_SECTION =
   "#shopify-section-template--28733761683655__collection_list_qnLyzX";
 
+const VALUE_PILLS_SECTION =
+  "#shopify-section-template--28733761683655__buttons_with_icon_4aCc9C";
+
 const SECTION_HEADER_CTA_ARROW =
   '<svg aria-hidden="true" class="ph-packaging__icon" fill="none" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>';
 
@@ -43,9 +46,54 @@ export function StorefrontHomeMarketingEnhance() {
     enhanceWeddingCollectionSection();
     enhanceHomeFaqHeader();
     linkHomeFaqSection();
+    return enhanceValuePillsMobileScroll();
   }, []);
 
   return null;
+}
+
+function enhanceValuePillsMobileScroll(): () => void {
+  const mql = window.matchMedia("(max-width: 767.98px)");
+  let scroller: HTMLElement | null = null;
+  let onScroll: (() => void) | null = null;
+
+  const unbind = () => {
+    if (scroller && onScroll) {
+      scroller.removeEventListener("scroll", onScroll);
+      scroller.classList.remove("swipe--begin", "swipe--end");
+    }
+    scroller = null;
+    onScroll = null;
+  };
+
+  const bind = () => {
+    unbind();
+    if (!mql.matches) return;
+
+    const root = document.querySelector(VALUE_PILLS_SECTION);
+    scroller = root?.querySelector<HTMLElement>(".section__content.swipe-mobile") ?? null;
+    if (!scroller) return;
+
+    onScroll = () => {
+      const { scrollLeft, clientWidth, scrollWidth } = scroller!;
+      const atStart = scrollLeft <= 1;
+      const atEnd = Math.ceil(scrollLeft + clientWidth) >= scrollWidth - 1;
+      scroller!.classList.toggle("swipe--begin", atStart);
+      scroller!.classList.toggle("swipe--end", atEnd);
+    };
+
+    onScroll();
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+  };
+
+  const onMqChange = () => bind();
+  bind();
+  mql.addEventListener("change", onMqChange);
+
+  return () => {
+    mql.removeEventListener("change", onMqChange);
+    unbind();
+  };
 }
 
 function enhanceHero() {

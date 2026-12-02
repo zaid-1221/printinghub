@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 const ROOT = ".storefront";
 const IO_MARGIN = "0px 0px -80px 0px";
+const COLLECTION_PRODUCT_MOTION = `${ROOT}.collection-template [id$="__product-grid"] .product-card__image-wrapper motion-element`;
 
 type MotionElement = HTMLElement & {
   refreshAnimation?: () => void;
@@ -33,6 +34,21 @@ function reviveVisibleMotionElements(scope: ParentNode = document): void {
     if (el.hasAttribute("data-initialized")) return;
     if (!el.offsetParent) return;
     if (isInViewport(el)) wake(el);
+  });
+}
+
+/** Mobile scroll: theme zoom-out can leave card motion at opacity 0 when re-entering the viewport. */
+function fixStuckCollectionProductMotion(): void {
+  document.querySelectorAll<MotionElement>(COLLECTION_PRODUCT_MOTION).forEach((el) => {
+    if (!isInViewport(el)) return;
+    if (parseFloat(getComputedStyle(el).opacity) > 0.05) return;
+    if (typeof el.refreshAnimation === "function") {
+      el.refreshAnimation();
+      return;
+    }
+    el.style.opacity = "1";
+    el.style.visibility = "visible";
+    el.style.transform = "none";
   });
 }
 
@@ -102,14 +118,21 @@ export function StorefrontMotionEnhance() {
       if (cancelled) return;
 
       reviveVisibleMotionElements();
+      fixStuckCollectionProductMotion();
       observeAll();
 
       onScroll = () => {
-        window.requestAnimationFrame(() => reviveVisibleMotionElements());
+        window.requestAnimationFrame(() => {
+          reviveVisibleMotionElements();
+          fixStuckCollectionProductMotion();
+        });
       };
       window.addEventListener("scroll", onScroll, { passive: true });
 
-      onScrollEnd = () => reviveVisibleMotionElements();
+      onScrollEnd = () => {
+        reviveVisibleMotionElements();
+        fixStuckCollectionProductMotion();
+      };
       window.addEventListener("scrollend", onScrollEnd, { passive: true });
 
       retryTimer = window.setTimeout(() => {

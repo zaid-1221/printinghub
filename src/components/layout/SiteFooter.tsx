@@ -13,27 +13,32 @@ import {
   WORKING_HOURS,
 } from "@/lib/site-content";
 
-const QUICK_LINKS = [
+type FooterNavItem = {
+  href: string;
+  label: string;
+};
+
+const QUICK_LINKS: FooterNavItem[] = [
   { href: "/collections/premium-wedding-cards", label: "Wedding Stationery" },
   { href: "/collections/corrugated-box", label: "Packaging Solutions" },
   { href: "/printing-services-lahore", label: "Printing Services Lahore" },
   { href: "/quote", label: "Book an Appointment" },
-] as const;
+];
 
-const POLICY_LINKS = [
+const POLICY_LINKS: FooterNavItem[] = [
   { href: "/policies/privacy-policy", label: "Privacy Policy" },
   { href: "/policies/terms-of-service", label: "Terms of Service" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About Us" },
   { href: "/contact-us", label: "Contact Us" },
-] as const;
+];
 
-const SEO_LINKS = [
+const SEO_LINKS: FooterNavItem[] = [
   { href: "/custom-boxes-pakistan", label: "Custom Boxes Pakistan" },
   { href: "/wedding-cards-lahore", label: "Wedding Cards Lahore" },
   { href: "/business-cards-lahore", label: "Business Cards Lahore" },
   { href: "/sticker-printing-pakistan", label: "Sticker Printing Pakistan" },
-] as const;
+];
 
 const SOCIAL_LINKS = [
   {
@@ -112,6 +117,15 @@ const TRUST_ITEMS = [
 ] as const;
 
 type TrustItem = (typeof TRUST_ITEMS)[number];
+
+function FooterNavLink({ item }: { item: FooterNavItem }) {
+  return (
+    <Link className="ip-footer__link" href={item.href}>
+      <span className="ip-footer__link-dot" aria-hidden />
+      <span className="ip-footer__link-label">{item.label}</span>
+    </Link>
+  );
+}
 
 function TrustCard({ item }: { item: TrustItem }) {
   const content = (
@@ -203,9 +217,7 @@ export function SiteFooter() {
             <ul className="ip-footer__links">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link className="ip-footer__link" href={link.href}>
-                    {link.label}
-                  </Link>
+                  <FooterNavLink item={link} />
                 </li>
               ))}
             </ul>
@@ -216,9 +228,7 @@ export function SiteFooter() {
             <ul className="ip-footer__links">
               {POLICY_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link className="ip-footer__link" href={link.href}>
-                    {link.label}
-                  </Link>
+                  <FooterNavLink item={link} />
                 </li>
               ))}
             </ul>
@@ -229,9 +239,7 @@ export function SiteFooter() {
             <ul className="ip-footer__links">
               {SEO_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link className="ip-footer__link" href={link.href}>
-                    {link.label}
-                  </Link>
+                  <FooterNavLink item={link} />
                 </li>
               ))}
             </ul>

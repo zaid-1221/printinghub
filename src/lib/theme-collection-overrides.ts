@@ -58,36 +58,42 @@ export const THEME_COLLECTION_CSS_OVERRIDES = `
   transform: scale3d(1.04, 1.04, 1) !important;
 }
 
-.storefront.collection-template
-  .shopify-section.collection-section[id$="__product-grid"]
-  .product-card__image-wrapper:hover:not(.product-card__image-wrapper--main-only)
-  .product-card__image.product-card__image--main,
-.storefront.collection-template
-  .shopify-section.collection-section[id$="__product-grid"]
-  .product-card__wrapper:hover:not(:has(.product-card__image-wrapper--main-only))
-  .product-card__image.product-card__image--main,
-.storefront.collection-template
-  .shopify-section.collection-section[id$="__product-grid"]
-  .f-column.product-column:hover:not(:has(.product-card__image-wrapper--main-only))
-  .product-card__image.product-card__image--main {
-  opacity: 0 !important;
-}
+/*
+  Touch devices get sticky :hover after tap. Second image is md+ only, so fading the
+  main slide on hover leaves an empty card on mobile when the user scrolls back up.
+*/
+@media (hover: hover) and (pointer: fine) {
+  .storefront.collection-template
+    .shopify-section.collection-section[id$="__product-grid"]
+    .product-card__image-wrapper:hover:not(.product-card__image-wrapper--main-only)
+    .product-card__image.product-card__image--main,
+  .storefront.collection-template
+    .shopify-section.collection-section[id$="__product-grid"]
+    .product-card__wrapper:hover:not(:has(.product-card__image-wrapper--main-only))
+    .product-card__image.product-card__image--main,
+  .storefront.collection-template
+    .shopify-section.collection-section[id$="__product-grid"]
+    .f-column.product-column:hover:not(:has(.product-card__image-wrapper--main-only))
+    .product-card__image.product-card__image--main {
+    opacity: 0 !important;
+  }
 
-.storefront.collection-template
-  .shopify-section.collection-section[id$="__product-grid"]
-  .product-card__image-wrapper:hover
-  .product-card__image.product-card__image--second,
-.storefront.collection-template
-  .shopify-section.collection-section[id$="__product-grid"]
-  .product-card__wrapper:hover
-  .product-card__image.product-card__image--second,
-.storefront.collection-template
-  .shopify-section.collection-section[id$="__product-grid"]
-  .f-column.product-column:hover
-  .product-card__image.product-card__image--second {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: scale3d(1, 1, 1) !important;
+  .storefront.collection-template
+    .shopify-section.collection-section[id$="__product-grid"]
+    .product-card__image-wrapper:hover
+    .product-card__image.product-card__image--second,
+  .storefront.collection-template
+    .shopify-section.collection-section[id$="__product-grid"]
+    .product-card__wrapper:hover
+    .product-card__image.product-card__image--second,
+  .storefront.collection-template
+    .shopify-section.collection-section[id$="__product-grid"]
+    .f-column.product-column:hover
+    .product-card__image.product-card__image--second {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: scale3d(1, 1, 1) !important;
+  }
 }
 
 @media (min-width: 750px) {
