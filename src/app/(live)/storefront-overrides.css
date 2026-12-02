@@ -6883,18 +6883,22 @@ body.page-template.faq .storefront #MainContent.content-for-layout {
   line-height: inherit;
 }
 
-.storefront .ip-product-sticky-cta {
+/* Appended on document.body (not inside .storefront) so overflow-x:clip does not break position:fixed. */
+.ip-product-sticky-cta {
   display: none;
 }
 
 @media (max-width: 989px) {
-  .ip-has-product-sticky-cta .storefront .ip-product-sticky-cta {
+  body.ip-has-product-sticky-cta .ip-product-sticky-cta {
     display: block;
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 10050;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100vw;
     padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0));
     background: rgba(255, 255, 255, 0.96);
     border-top: 1px solid rgba(0, 0, 0, 0.08);
@@ -6902,7 +6906,7 @@ body.page-template.faq .storefront #MainContent.content-for-layout {
     backdrop-filter: blur(10px);
   }
 
-  .storefront .ip-product-sticky-cta__inner {
+  body.ip-has-product-sticky-cta .ip-product-sticky-cta__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -6911,7 +6915,7 @@ body.page-template.faq .storefront #MainContent.content-for-layout {
     margin: 0 auto;
   }
 
-  .storefront .ip-product-sticky-cta__title {
+  body.ip-has-product-sticky-cta .ip-product-sticky-cta__title {
     font-size: 0.85rem;
     font-weight: 700;
     line-height: 1.25;
@@ -7350,6 +7354,8 @@ html.ip-cart-open .storefront .header-section > header.header {
   .storefront .menu-drawer--accordion {
     --ip-menu-drawer-acc-duration: 0.4s;
     --ip-menu-drawer-acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ip-menu-drawer-text-heading: 1.375rem;
+    --ip-menu-drawer-text-link: 1.3125rem;
   }
 
   .storefront .menu-drawer--accordion .drawer__inner {
@@ -7416,9 +7422,9 @@ html.ip-cart-open .storefront .header-section > header.header {
     list-style: none;
     cursor: pointer;
     margin: 0;
-    padding: 0.95rem 1rem;
+    padding: 1rem 1.05rem;
     border-radius: 14px;
-    font-size: 1.125rem;
+    font-size: var(--ip-menu-drawer-text-heading);
     font-weight: 600;
     letter-spacing: -0.01em;
     color: rgb(var(--color-foreground));
@@ -7448,10 +7454,10 @@ html.ip-cart-open .storefront .header-section > header.header {
     .menu-drawer__item
     > a.menu-drawer__item-link-heading {
     display: flex;
-    padding: 0.95rem 1rem;
+    padding: 1rem 1.05rem;
     margin-block: 0.1rem;
     border-radius: 14px;
-    font-size: 1.125rem;
+    font-size: var(--ip-menu-drawer-text-heading);
     font-weight: 600;
     text-decoration: none;
     color: rgb(var(--color-foreground));
@@ -7521,9 +7527,9 @@ html.ip-cart-open .storefront .header-section > header.header {
     details[level="top"]
     .menu-drawer__item[level="child"]
     > a.menu-drawer__item-link {
-    padding: 0.55rem 0.7rem;
+    padding: 0.6rem 0.75rem;
     border-radius: 10px;
-    font-size: 1.0625rem !important;
+    font-size: var(--ip-menu-drawer-text-link) !important;
     font-weight: 500;
     line-height: 1.4;
     color: #000 !important;
