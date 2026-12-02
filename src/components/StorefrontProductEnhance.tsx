@@ -45,7 +45,6 @@ export function StorefrontProductEnhance({
 
     const info = getProductMoqInfo(slug);
     const waUrl = buildWhatsAppQuoteUrl(productName);
-    const safeName = escapeHtml(productName);
     const shortMoq = shortenMoq(info.moq);
 
     const titleBlock = main.querySelector(".product__block--title");
@@ -100,25 +99,6 @@ export function StorefrontProductEnhance({
     stripEmptyProductFolds(main);
     removeThemeProductFooterExtras(main);
     styleProductAccordions(main);
-
-    const sticky = document.createElement("div");
-    sticky.className = "ip-product-sticky-cta";
-    sticky.innerHTML = `
-      <div class="ip-product-sticky-cta__inner">
-        <span class="ip-product-sticky-cta__title">${safeName}</span>
-        <a class="ip-wa-quote ip-wa-quote--primary ip-wa-quote--compact" href="${waUrl}" target="_blank" rel="noopener noreferrer">
-          ${WHATSAPP_ICON_SVG}
-          <span>WhatsApp</span>
-        </a>
-      </div>
-    `;
-    document.body.appendChild(sticky);
-    document.body.classList.add("ip-has-product-sticky-cta");
-
-    return () => {
-      sticky.remove();
-      document.body.classList.remove("ip-has-product-sticky-cta");
-    };
   }, [productName, slug]);
 
   return null;
@@ -516,12 +496,4 @@ function removeLegacyExtras(main: HTMLElement) {
   main.querySelector(".ip-product-extras")?.remove();
   main.querySelector(".ip-product-buy-panel")?.remove();
   main.querySelector(".ip-product-description")?.remove();
-}
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }
